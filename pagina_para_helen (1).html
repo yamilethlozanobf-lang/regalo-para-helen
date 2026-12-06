@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f1e9">
+  <title>Para Helen | Nuestro amor</title>
+  <style>
+    :root{
+      --cream:#f7f1e9; --paper:#fffdf9; --ink:#352a28; --muted:#786a63;
+      --wine:#713e48; --wine-dark:#512b35; --gold:#b18b5d; --line:#e7d9ca;
+      --shadow:0 18px 55px rgba(75,48,42,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    .grain{position:fixed;inset:0;pointer-events:none;opacity:.12;z-index:5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E")}
+    .hidden{display:none!important}
+    .eyebrow{font:600 .68rem/1.4 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+    .serif{font-weight:400}
+    .hero{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:70px 22px 55px;position:relative;overflow:hidden;text-align:center}
+    .hero:before,.hero:after{content:"";position:absolute;width:270px;height:270px;border:1px solid rgba(177,139,93,.25);border-radius:50%;pointer-events:none}
+    .hero:before{top:-165px;left:-110px}.hero:after{bottom:-190px;right:-100px}
+    .hero-inner{max-width:790px;position:relative;z-index:1}
+    .ornament{color:var(--gold);font-size:1.35rem;margin:24px 0}
+    h1{font-size:clamp(2.6rem,10vw,5.8rem);line-height:1.05;letter-spacing:-.045em;font-weight:400;margin:20px 0}
+    .hero p{font-size:1.05rem;line-height:1.9;color:var(--muted);max-width:540px;margin:0 auto}
+    .primary,.secondary{border:0;border-radius:2px;padding:15px 23px;letter-spacing:.08em;text-transform:uppercase;font:600 .68rem Arial,sans-serif;transition:.2s}
+    .primary{background:var(--wine);color:#fff;margin-top:32px;box-shadow:0 8px 22px #713e4828}
+    .primary:hover{background:var(--wine-dark);transform:translateY(-2px)}
+    .secondary{background:transparent;border:1px solid var(--line);color:var(--wine)}
+    .seal{width:56px;height:56px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:28px auto 0;color:var(--wine);font-size:1.45rem}
+    .gate{min-height:100svh;padding:35px 18px;display:grid;place-items:center;background:linear-gradient(145deg,#f7f1e9,#eee2d6)}
+    .gate-card{width:min(100%,520px);background:var(--paper);padding:38px 26px;text-align:center;border:1px solid var(--line);box-shadow:var(--shadow);position:relative}
+    .gate-card:before{content:"";position:absolute;inset:9px;border:1px solid #eadfd3;pointer-events:none}
+    .gate-card>*{position:relative}
+    .gate h2{font-size:2.1rem;font-weight:400;margin:15px 0}
+    .riddle{font-size:1.12rem;line-height:1.8;color:var(--muted);margin:20px auto;max-width:390px}
+    .answer{width:100%;max-width:330px;padding:14px 15px;border:1px solid var(--line);background:#fffdf9;color:var(--ink);outline:none;text-align:center}
+    .answer:focus{border-color:var(--gold)}
+    .feedback{min-height:24px;font: .82rem Arial,sans-serif;color:var(--wine);margin:12px 0 0}
+    .small-note{font: .75rem/1.6 Arial,sans-serif;color:#93857b;margin-top:18px}
+    nav{position:sticky;top:0;z-index:4;background:#f7f1e9ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:20px;padding:15px 10px;flex-wrap:wrap}
+    nav a{font:600 .65rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--wine);text-decoration:none}
+    section.content-section{padding:85px 22px;max-width:1000px;margin:auto}
+    .section-head{text-align:center;margin-bottom:38px}
+    h2{font-weight:400;font-size:clamp(2rem,7vw,3.2rem);margin:12px 0}
+    .intro{color:var(--muted);line-height:1.9;max-width:620px;margin:0 auto}
+    .letter{background:var(--paper);border:1px solid var(--line);padding:clamp(27px,7vw,65px);max-width:760px;margin:auto;box-shadow:var(--shadow);position:relative}
+    .letter:before{content:"";position:absolute;inset:12px;border:1px solid #eee5da;pointer-events:none}
+    .letter p{position:relative;font-size:1.06rem;line-height:2.05;color:#5d504b}
+    .signature{font-style:italic;color:var(--wine);font-size:1.35rem;margin-top:30px}
+    .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .photo{aspect-ratio:4/5;background:linear-gradient(145deg,#e9dcd0,#d7c3b2);overflow:hidden;position:relative;border:7px solid var(--paper);box-shadow:0 8px 25px #49352a12}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .photo .placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px;color:#755e53;font: .78rem/1.6 Arial,sans-serif}
+    .memory-grid{display:grid;grid-template-columns:1fr;gap:14px}
+    .memory{padding:25px;background:#fffaf4;border:1px solid var(--line);text-align:center}
+    .memory .symbol{font-size:1.4rem;color:var(--gold)}
+    .memory h3{font-size:1.35rem;font-weight:400;margin:10px}
+    .memory p{font-size:.95rem;line-height:1.8;color:var(--muted);margin:0}
+    .music{text-align:center;padding:35px 20px;background:#efe5db;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .music p{color:var(--muted);line-height:1.7}
+    footer{text-align:center;padding:50px 20px;color:var(--muted);font-size:.9rem}
+    footer .heart{color:var(--wine);font-size:1.3rem}
+    @media(min-width:650px){
+      .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+      .memory-grid{grid-template-columns:repeat(3,1fr)}
+      .gate-card{padding:55px 48px}
+    }
+  </style>
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="hero" id="inicio">
+  <div class="hero-inner">
+    <div class="eyebrow">Una historia escrita con amor</div>
+    <div class="ornament">✧ &nbsp; ♡ &nbsp; ✧</div>
+    <h1>Para Helen,<br><i>mi amor.</i></h1>
+    <p>Nuestro amor ha estado lleno de dificultades y, aun así, seguimos siendo fuertes por todo lo que sentimos.</p>
+    <div class="seal">H</div>
+    <button class="primary" onclick="document.getElementById('candado').scrollIntoView({behavior:'smooth'})">Entrar a nuestro pequeño mundo</button>
+  </div>
+</header>
+
+<section class="gate" id="candado">
+  <div class="gate-card">
+    <div class="eyebrow">Antes de continuar</div>
+    <div class="ornament">♡</div>
+    <h2>Una pequeña prueba</h2>
+    <p class="riddle">No se puede tocar, pero se demuestra. No siempre es fácil, pero nos hace quedarnos, aprender y volver a elegirnos. ¿Qué es?</p>
+    <form id="riddleForm">
+      <input class="answer" id="answer" type="text" placeholder="Escribe tu respuesta..." autocomplete="off" aria-label="Respuesta del acertijo">
+      <br>
+      <button class="primary" type="submit">Desbloquear mi sorpresa</button>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+    </form>
+    <p class="small-note">Una respuesta te abrirá la puerta a este regalo.</p>
+  </div>
+</section>
+
+<main id="contenido" class="hidden">
+  <nav aria-label="Navegación">
+    <a href="#carta">La carta</a>
+    <a href="#recuerdos">Nuestros recuerdos</a>
+    <a href="#promesas">Lo que deseo</a>
+  </nav>
+
+  <section class="content-section" id="carta">
+    <div class="section-head">
+      <div class="eyebrow">Léelo despacito</div>
+      <h2>Una carta para ti</h2>
+      <p class="intro">Hay sentimientos que merecen más que un mensaje; merecen un lugar donde quedarse.</p>
+    </div>
+    <article class="letter">
+      <p>Mi querida Helen:</p>
+      <p>Quizá nuestra historia no ha sido siempre sencilla. Hemos tenido dificultades, momentos en los que las cosas parecían pesar demasiado y días en los que amar también significaba aprender, escuchar y tener paciencia.</p>
+      <p>Pero incluso en medio de todo eso, aquí seguimos. No porque todo haya sido perfecto, sino porque hemos aprendido que nuestro amor también se construye con esfuerzo, comprensión y ganas de seguir adelante.</p>
+      <p>Quiero que recuerdes que la distancia no cambia lo importante que eres para mí. Aunque hoy no pueda abrazarte cada vez que lo necesites, deseo que estas palabras te hagan sentir un poquito más cerca de mi corazón.</p>
+      <p>Gracias por seguir escribiendo esta historia conmigo. No prometo que todos los días sean fáciles; prometo valorar lo que estamos construyendo y seguir eligiendo nuestro amor con cariño.</p>
+      <p class="signature">Con todo mi amor, para ti. ♡</p>
+    </article>
+  </section>
+
+  <section class="content-section" id="recuerdos">
+    <div class="section-head">
+      <div class="eyebrow">Pequeños instantes, inmenso cariño</div>
+      <h2>Nuestros recuerdos</h2>
+      <p class="intro">Estos espacios esperan las fotografías que cuentan nuestra historia.</p>
+    </div>
+    <div class="gallery">
+      <div class="photo"><img src="foto1.jpg" alt="Nuestro recuerdo uno" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'"><div class="placeholder">Agrega aquí<br>foto1.jpg</div></div>
+      <div class="photo"><img src="foto2.jpg" alt="Nuestro recuerdo dos" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'"><div class="placeholder">Agrega aquí<br>foto2.jpg</div></div>
+      <div class="photo"><img src="foto3.jpg" alt="Nuestro recuerdo tres" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'"><div class="placeholder">Agrega aquí<br>foto3.jpg</div></div>
+    </div>
+    <p class="small-note" style="text-align:center">Para poner sus fotos, sube imágenes llamadas foto1.jpg, foto2.jpg y foto3.jpg junto a este archivo.</p>
+  </section>
+
+  <section class="content-section" id="promesas">
+    <div class="section-head">
+      <div class="eyebrow">Un futuro que me ilusiona</div>
+      <h2>Lo que deseo contigo</h2>
+    </div>
+    <div class="memory-grid">
+      <div class="memory"><div class="symbol">✧</div><h3>Más momentos</h3><p>Seguir creando recuerdos que algún día podamos mirar y sonreír.</p></div>
+      <div class="memory"><div class="symbol">♡</div><h3>Más comprensión</h3><p>Escucharnos con paciencia y cuidar lo que sentimos.</p></div>
+      <div class="memory"><div class="symbol">∞</div><h3>Más nosotros</h3><p>Seguir construyendo una historia que sea nuestra, a nuestro ritmo.</p></div>
+    </div>
+  </section>
+
+  <div class="music">
+    <div class="eyebrow">Una canción para acompañar este momento</div>
+    <p>Si quieres agregar una canción, coloca un archivo de audio llamado <b>sweet.mp3</b> junto a este archivo.</p>
+    <audio id="song" src="sweet.mp3" loop></audio>
+    <button class="secondary" id="musicButton" type="button">Reproducir música ♫</button>
+    <p class="small-note">La música empieza solo cuando se pulsa el botón.</p>
+  </div>
+  <footer>
+    Hecho con cariño, pensando en Helen.<br>
+    <span class="heart">♡</span>
+  </footer>
+</main>
+
+<script>
+  const form = document.getElementById('riddleForm');
+  const answer = document.getElementById('answer');
+  const feedback = document.getElementById('feedback');
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const value = answer.value.trim().toLocaleLowerCase('es')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (value === 'amor') {
+      document.getElementById('contenido').classList.remove('hidden');
+      feedback.textContent = '';
+      document.getElementById('contenido').scrollIntoView({behavior:'smooth'});
+    } else {
+      feedback.textContent = 'Casi... piensa en aquello que nos mantiene unidas. ♡';
+      answer.focus();
+    }
+  });
+
+  const song = document.getElementById('song');
+  const musicButton = document.getElementById('musicButton');
+  musicButton.addEventListener('click', async function() {
+    if (song.paused) {
+      try {
+        await song.play();
+        musicButton.textContent = 'Pausar música ♫';
+      } catch (error) {
+        musicButton.textContent = 'No se encontró sweet.mp3';
+      }
+    } else {
+      song.pause();
+      musicButton.textContent = 'Reproducir música ♫';
+    }
+  });
+</script>
+</body>
+</html>
